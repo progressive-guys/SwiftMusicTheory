@@ -1,7 +1,8 @@
-import SwiftMusicTheory
 import XCTest
+import SwiftMusicTheory
 
 final class StringIndexTests: XCTestCase {
+
   func testAcceptsNonNegativeValues() {
     for rawValue in [0, 1, 5] {
       XCTAssertTrue(StringInstrument.StringIndex(rawValue: rawValue)?.rawValue == rawValue)

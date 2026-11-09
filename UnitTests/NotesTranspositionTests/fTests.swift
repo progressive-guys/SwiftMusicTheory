@@ -1,6 +1,6 @@
 import XCTest
-import SwiftMusicTheory
 import Foundation
+import SwiftMusicTheory
 
 final class FTests: XCTestCase {
 

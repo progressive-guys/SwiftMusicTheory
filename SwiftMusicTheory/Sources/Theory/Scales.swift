@@ -1,4 +1,5 @@
 public extension Scale.Formula {
+
   static let diatonic = Scale.Formula([
     Scale.Formula.Step(.second(.major), "Major"),
     Scale.Formula.Step(.second(.major), "Dorian"),
@@ -12,7 +13,17 @@ public extension Scale.Formula {
 
 public extension Scale {
 
-  static let diatonic: Scale = Scale(name: "Diatonic", formula: .diatonic)
+  static let augmented: Scale = Scale(
+    name: "Augmented",
+    formula: Formula([
+      Formula.Step(.second(.augmented()), "Augd"),
+      Formula.Step(.second(.minor), "Inv. aug"),
+      Formula.Step(.second(.augmented()), "Aug"),
+      Formula.Step(.second(.minor), "Inv. aug"),
+      Formula.Step(.second(.augmented()), "Aug"),
+      Formula.Step(.second(.minor), "Inv. aug"),
+    ])
+  )
 
   static let pentatonic: Scale = Scale(
     name: "Pentatonic",
@@ -22,18 +33,6 @@ public extension Scale {
       Formula.Step(.third(.minor), "Suspended"),
       Formula.Step(.second(.major), "Minor"),
       Formula.Step(.third(.minor), "Blues minor"),
-    ])
-  )
-
-  static let wholeTone: Scale = Scale(
-    name: "Whole Tone",
-    formula: Formula([
-      Formula.Step(.second(.major), "Whole tone"),
-      Formula.Step(.second(.major), "Whole tone"),
-      Formula.Step(.second(.major), "Whole tone"),
-      Formula.Step(.second(.major), "Whole tone"),
-      Formula.Step(.second(.major), "Whole tone"),
-      Formula.Step(.third(.diminished()), "Whole tone"),
     ])
   )
 
@@ -51,15 +50,28 @@ public extension Scale {
     ])
   )
 
-  static let augmented: Scale = Scale(
-    name: "Augmented",
+  static let wholeTone: Scale = Scale(
+    name: "Whole Tone",
     formula: Formula([
-      Formula.Step(.second(.augmented()), "Augd"),
-      Formula.Step(.second(.minor), "Inv. aug"),
-      Formula.Step(.second(.augmented()), "Aug"),
-      Formula.Step(.second(.minor), "Inv. aug"),
-      Formula.Step(.second(.augmented()), "Aug"),
-      Formula.Step(.second(.minor), "Inv. aug"),
+      Formula.Step(.second(.major), "Whole tone"),
+      Formula.Step(.second(.major), "Whole tone"),
+      Formula.Step(.second(.major), "Whole tone"),
+      Formula.Step(.second(.major), "Whole tone"),
+      Formula.Step(.second(.major), "Whole tone"),
+      Formula.Step(.third(.diminished()), "Whole tone"),
+    ])
+  )
+
+  static let melodicMinor: Scale = Scale(
+    name: "Melodic Minor",
+    formula: Formula([
+      Scale.Formula.Step(.second(.major), "Jazz Minor"),
+      Scale.Formula.Step(.second(.minor), "Dorian \(Accidental.flat)2"),
+      Scale.Formula.Step(.second(.major), "Lyd Aug"),
+      Scale.Formula.Step(.second(.major), "Lyd dom"),
+      Scale.Formula.Step(.second(.major), "Aeolian dom"),
+      Scale.Formula.Step(.second(.major), "Half-Dim"),
+      Scale.Formula.Step(.second(.minor), "Super Loc"),
     ])
   )
 
@@ -76,21 +88,7 @@ public extension Scale {
     ])
   )
 
-  static let doubleHarmonicMajor: Scale = Scale(
-    name: "Double Harmonic Major",
-    formula: Formula([
-      Formula.Step(.second(.minor), "Double Harm maj"),
-      Formula.Step(.second(.augmented()), "Lyd \(Accidental.sharp)2 \(Accidental.sharp)5"),
-      Formula.Step(.second(.minor), "Ultraphrygian"),
-      Formula.Step(.second(.major), "Hungarian"),
-      Formula.Step(.second(.minor), "Oriental"),
-      Formula.Step(.second(.augmented()), "Ionian \(Accidental.sharp)2 \(Accidental.sharp)5"),
-      Formula.Step(
-        .second(.minor),
-        "Loc \(Accidental.flattened(times: 2))3 \(Accidental.flattened(times: 2))7"
-      )
-    ])
-  )
+  static let diatonic: Scale = Scale(name: "Diatonic", formula: .diatonic)
 
   static let harmonicMinor: Scale = Scale(
     name: "Harmonic Minor",
@@ -105,16 +103,19 @@ public extension Scale {
     ])
   )
 
-  static let melodicMinor: Scale = Scale(
-    name: "Melodic Minor",
+  static let doubleHarmonicMajor: Scale = Scale(
+    name: "Double Harmonic Major",
     formula: Formula([
-      Scale.Formula.Step(.second(.major), "Jazz Minor"),
-      Scale.Formula.Step(.second(.minor), "Dorian \(Accidental.flat)2"),
-      Scale.Formula.Step(.second(.major), "Lyd Aug"),
-      Scale.Formula.Step(.second(.major), "Lyd dom"),
-      Scale.Formula.Step(.second(.major), "Aeolian dom"),
-      Scale.Formula.Step(.second(.major), "Half-Dim"),
-      Scale.Formula.Step(.second(.minor), "Super Loc"),
+      Formula.Step(.second(.minor), "Double Harm maj"),
+      Formula.Step(.second(.augmented()), "Lyd \(Accidental.sharp)2 \(Accidental.sharp)5"),
+      Formula.Step(.second(.minor), "Ultraphrygian"),
+      Formula.Step(.second(.major), "Hungarian"),
+      Formula.Step(.second(.minor), "Oriental"),
+      Formula.Step(.second(.augmented()), "Ionian \(Accidental.sharp)2 \(Accidental.sharp)5"),
+      Formula.Step(
+        .second(.minor),
+        "Loc \(Accidental.flattened(times: 2))3 \(Accidental.flattened(times: 2))7"
+      )
     ])
   )
 }

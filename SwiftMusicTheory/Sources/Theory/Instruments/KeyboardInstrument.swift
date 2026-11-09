@@ -1,7 +1,8 @@
 public struct KeyboardInstrument<Intonation: Temperament>: MusicalInstrument {
-  public var temperament: Intonation
 
   public let tonesRange: ClosedRange<Tone>
+
+  public var temperament: Intonation
 
   public init(temperament: Intonation, tonesRange: ClosedRange<Tone>) {
     self.temperament = temperament

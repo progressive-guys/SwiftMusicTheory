@@ -1,5 +1,7 @@
 public struct Note: Sendable, Codable {
+
   public enum Name: Int, Sendable {
+
     case c
     case d
     case e
@@ -19,6 +21,7 @@ public struct Note: Sendable, Codable {
 }
 
 public extension Note.Name {
+
   init?(_ string: String) {
     switch string.lowercased() {
     case "c": self = .c
@@ -34,6 +37,7 @@ public extension Note.Name {
 }
 
 public extension Note {
+
   static let c = Note(name: .c)
   static let d = Note(name: .d)
   static let e = Note(name: .e)
@@ -72,12 +76,13 @@ public extension Note {
 }
 
 extension Note: CustomStringConvertible {
-  public var description: String {
-    notation
-  }
 
   public var notation: String {
     name.title + accidental.symbol
+  }
+
+  public var description: String {
+    notation
   }
 }
 
@@ -99,10 +104,6 @@ fileprivate extension Note.Name {
 extension Note: Equatable, Hashable { }
 
 extension Note.Name: Codable {
-  public func encode(to encoder: Encoder) throws {
-    var container = encoder.singleValueContainer()
-    try container.encode(title)
-  }
 
   public init(from decoder: Decoder) throws {
     let container = try decoder.singleValueContainer()
@@ -122,5 +123,10 @@ extension Note.Name: Codable {
         debugDescription: "Invalid note name: \(title)"
       )
     }
+  }
+
+  public func encode(to encoder: Encoder) throws {
+    var container = encoder.singleValueContainer()
+    try container.encode(title)
   }
 }

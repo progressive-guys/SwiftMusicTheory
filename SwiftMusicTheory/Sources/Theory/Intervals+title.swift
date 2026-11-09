@@ -1,14 +1,14 @@
-import Foundation
 import os
+import Foundation
 
 extension Interval {
 
-  public var title: String {
-    "\(quality.title) \(name)" + octaves.octavesPostfix
-  }
-
   public var shortTitle: String {
     quality.shortTitle + String(diatonicIndex)
+  }
+
+  public var title: String {
+    "\(quality.title) \(name)" + octaves.octavesPostfix
   }
 
   private var name: String {
@@ -63,19 +63,6 @@ public extension Interval.Imperfect {
 
 extension Interval.Perfect.Quality: IntervalQuality {
 
-  public var title: String {
-    switch self {
-    case .perfect:
-      return "perfect"
-
-    case .diminished(let times):
-      return "\(times.qualityAdverb)diminished"
-
-    case .augmented(let times):
-      return "\(times.qualityAdverb)augmented"
-    }
-  }
-
   public var shortTitle: String {
     switch self {
     case .perfect:
@@ -88,17 +75,11 @@ extension Interval.Perfect.Quality: IntervalQuality {
       return "A".repeating(times: times)
     }
   }
-}
-
-extension Interval.Imperfect.Quality: IntervalQuality {
 
   public var title: String {
     switch self {
-    case .major:
-      return "major"
-
-    case .minor:
-      return "minor"
+    case .perfect:
+      return "perfect"
 
     case .diminished(let times):
       return "\(times.qualityAdverb)diminished"
@@ -107,6 +88,9 @@ extension Interval.Imperfect.Quality: IntervalQuality {
       return "\(times.qualityAdverb)augmented"
     }
   }
+}
+
+extension Interval.Imperfect.Quality: IntervalQuality {
 
   public var shortTitle: String {
     switch self {
@@ -123,9 +107,31 @@ extension Interval.Imperfect.Quality: IntervalQuality {
       return "A".repeating(times: times)
     }
   }
+
+  public var title: String {
+    switch self {
+    case .major:
+      return "major"
+
+    case .minor:
+      return "minor"
+
+    case .diminished(let times):
+      return "\(times.qualityAdverb)diminished"
+
+    case .augmented(let times):
+      return "\(times.qualityAdverb)augmented"
+    }
+  }
 }
 
 fileprivate extension Int {
+
+  var octavesPostfix: String {
+    guard self > 0 else { return "" }
+    return " + \(self) octaves"
+  }
+
   var qualityAdverb: String {
     switch self {
     case 1:
@@ -141,12 +147,6 @@ fileprivate extension Int {
       TheoryLog.warning("Are tou sure you using \(self) times diminished or augmented interval?")
       return "\(self) times "
     }
-  }
-
-  var octavesPostfix: String {
-    guard self > 0 else { return "" }
-
-    return " + \(self) octaves"
   }
 }
 

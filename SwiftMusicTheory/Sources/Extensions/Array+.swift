@@ -6,6 +6,7 @@ public enum HorizontalDirection: Int {
 }
 
 public enum VerticalDirection: Int {
+
   case up = 1
   case same = 0
   case down = -1
@@ -29,12 +30,12 @@ public enum VerticalDirection: Int {
 
   public func isTurningPoint(to next: Self) -> Bool {
     guard self != .same, next != .same else { return false }
-
     return self == next.oppsite
   }
 }
 
 public extension Array {
+
   init(capacityToReserve: Int) {
     var array = Array<Element>()
     array.reserveCapacity(capacityToReserve)
@@ -49,6 +50,7 @@ public extension Array {
 }
 
 public extension Array {
+
   func appending(_ newElements: Self) -> Self {
     var collection = self
     collection.append(contentsOf: newElements)
@@ -57,6 +59,7 @@ public extension Array {
 }
 
 public extension Array {
+
   func shifted(by amount: Int, in direction: HorizontalDirection = .right) -> Array {
     var result = self
     _ = result.shift(by: amount, in: direction)
@@ -82,6 +85,7 @@ public extension Array {
 }
 
 public extension Array {
+
   mutating func removeFirst(elementsCount: Int) -> ArraySlice<Element> {
     let removed = self[0..<elementsCount]
     removeFirst(elementsCount)
@@ -96,29 +100,29 @@ public extension Array {
 }
 
 public extension Array {
+
   func batched(by batchSize: Int) -> [[Element]] {
     guard batchSize > 0 else { return [self] }
 
     var result: [[Element]] = []
     var currentBatch: [Element] = []
-
     for element in self {
       currentBatch.append(element)
+
       if currentBatch.count == batchSize {
         result.append(currentBatch)
         currentBatch = []
       }
     }
-
     if !currentBatch.isEmpty {
       result.append(currentBatch)
     }
-
     return result
   }
 }
 
 public extension Array {
+
   /// Returns the first index in the array where `predicate` returns `true`.
   ///
   /// This method assumes that if `predicate` returns `true` for an element, it will continue to return `true` for all subsequent elements.

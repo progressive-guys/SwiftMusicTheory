@@ -1,6 +1,6 @@
 import XCTest
-import SwiftMusicTheory
 import Foundation
+import SwiftMusicTheory
 
 final class EqualTemperamentTests: XCTestCase {
 
@@ -24,6 +24,7 @@ final class EqualTemperamentTests: XCTestCase {
       (Pitch(.f, 0, cents: 50), 22.466),
       (Pitch(.b, 2), 123.471)
     ]
+
     for testCase in cases {
       XCTAssertTrue(
         temperment.tone(for: testCase.0).frequency.rounded(toDecimal: 3) == testCase.1.rounded(toDecimal: 3)
@@ -33,9 +34,11 @@ final class EqualTemperamentTests: XCTestCase {
       XCTAssertTrue(
         tone.pitch.note.semitonesNormalized == testCase.0.note.semitonesNormalized
       )
+
       XCTAssertTrue(
         tone.pitch.octave.rawValue == testCase.0.octave.rawValue
       )
+
       XCTAssertTrue(
         tone.pitch.cents == testCase.0.cents
       )

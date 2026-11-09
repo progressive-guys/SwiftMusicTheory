@@ -13,6 +13,7 @@ public enum Octave: Int, CaseIterable, Sendable, Codable {
 }
 
 extension Octave {
+
   public static var largest: Octave {
     Octave.allCases.last ?? .subcontra
   }
@@ -23,6 +24,7 @@ extension Octave {
 }
 
 extension Octave: Strideable {
+
   public func distance(to other: Octave) -> Int {
     other.rawValue - rawValue
   }
@@ -32,7 +34,6 @@ extension Octave: Strideable {
   }
 }
 extension Octave: Comparable {
-
   public static func < (lhs: Octave, rhs: Octave) -> Bool {
     lhs.rawValue < rhs.rawValue
   }

@@ -1,19 +1,16 @@
 import Foundation
 
 public extension StringInstrument {
+
   typealias Position = (stringIndex: StringIndex, fret: Fret)
 
   struct StringIndex: RawRepresentable, Hashable, Comparable, Sendable, Codable {
+
     public let rawValue: Int
 
     public init?(rawValue: Int) {
       guard rawValue >= 0 else { return nil }
-
       self.rawValue = rawValue
-    }
-
-    public static func < (lhs: Self, rhs: Self) -> Bool {
-      lhs.rawValue < rhs.rawValue
     }
 
     public init(from decoder: Decoder) throws {
@@ -26,6 +23,10 @@ public extension StringInstrument {
         )
       }
       self = value
+    }
+
+    public static func < (lhs: Self, rhs: Self) -> Bool {
+      lhs.rawValue < rhs.rawValue
     }
 
     public func encode(to encoder: Encoder) throws {

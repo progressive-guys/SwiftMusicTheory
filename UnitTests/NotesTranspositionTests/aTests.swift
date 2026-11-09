@@ -1,8 +1,9 @@
 import XCTest
-import SwiftMusicTheory
 import Foundation
+import SwiftMusicTheory
 
 final class ATests: XCTestCase {
+
   func testATranspositionUp() {
     XCTAssertTrue(Note.a + .unison() == .a)
     XCTAssertTrue(Note.a + .unison(.augmented()) == .a.sharp())

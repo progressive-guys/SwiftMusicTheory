@@ -1,17 +1,20 @@
 import os
 
 public extension Scale {
+
   struct Formula: Sendable, Hashable {
+
     public struct Step: Sendable, Equatable, Hashable {
+
+      fileprivate let shortName: String
+      fileprivate let interval: Interval
+      fileprivate let modeNames: [String]
+
       public init(_ interval: Interval, _ shortName: String, modeNames: [String] = []) {
         self.interval = interval
         self.shortName = shortName
         self.modeNames = modeNames.isEmpty ? [shortName] : modeNames
       }
-
-      fileprivate let interval: Interval
-      fileprivate let shortName: String
-      fileprivate let modeNames: [String]
     }
 
     fileprivate let steps: [Step]
@@ -19,11 +22,9 @@ public extension Scale {
 
     public init(_ steps: [Step]) {
       let intervals = steps.map(\.interval)
-
       if !intervals.isOctaveWide {
         TheoryLog.warning("Scale must be an octave wide: \(intervals)")
       }
-
       self.intervalsFromRoot = intervals
         .dropLast()
         .enumerated()
@@ -31,6 +32,7 @@ public extension Scale {
           let nextDegree = formulaFromRoot[interval.offset] + interval.element
           formulaFromRoot.append(nextDegree)
         }
+
       self.steps = steps
     }
   }
@@ -39,6 +41,7 @@ public extension Scale {
 public struct Scale: Sendable {
 
   public enum `Type`: Int, Sendable, Hashable {
+
     case pentatonic = 5
     case hexatonic = 6
     case heptatonic = 7
@@ -69,11 +72,9 @@ public struct Scale: Sendable {
   }
 
   public let name: String
-  public let degrees: [Degree]
   public let type: `Type`
+  public let degrees: [Degree]
   fileprivate let formula: Formula
-
-  public var functions: [Function] { degrees.map(\.function) }
 
   public init(name: String, formula: Formula) {
     self.name = name
@@ -85,7 +86,6 @@ public struct Scale: Sendable {
       .compactMap { index, step -> Degree? in
         let intervalFromRoot = formula.intervalsFromRoot[index]
         guard let function = Formula.diatonic.chromaticFunction(at: intervalFromRoot) else { return nil }
-
         return Degree(
           function: function,
           shortName: step.shortName,
@@ -95,10 +95,11 @@ public struct Scale: Sendable {
           triads: intervals.triads(at: index)
         )
       }
-
     self.degrees = degrees
     self.type = `Type`(rawValue: degrees.count) ?? .unknown
   }
+
+  public var functions: [Function] { degrees.map(\.function) }
 }
 
 public extension Scale {
@@ -121,7 +122,6 @@ public extension Scale {
       TheoryLog.warning("There is no \(function) in \(self.name). Functions: \(functions)")
       return nil
     }
-
     return shifted(at: functionIndex)
   }
 
@@ -146,7 +146,6 @@ public extension Scale {
           TheoryLog.warning("There is no relative degree for: \(interval) in comparative scale: \(comparative))")
           return nil
         }
-
         return degree
       }
   }
@@ -159,6 +158,7 @@ extension Scale: Equatable, Hashable {
 }
 
 fileprivate extension Array where Element == Interval {
+
   var isOctaveWide: Bool {
     reduce(into: .unison(.perfect), { $0 += $1 }) == .octave(.perfect)
   }
@@ -168,7 +168,6 @@ fileprivate extension Array where Element == Interval {
       self[cycled: degree].semitonesCount() + self[cycled: degree + 1].semitonesCount(),
       self[cycled: degree + 2].semitonesCount() + self[cycled: degree + 3].semitonesCount()
     )
-
     return Triad.allCases.filter {
       $0.formula == intervals
     }
@@ -176,10 +175,12 @@ fileprivate extension Array where Element == Interval {
 }
 
 fileprivate extension Scale.Formula {
+
   func chromaticFunction(at interval: Interval) -> Scale.Function? {
     guard
-      let relativeInterval = intervalsFromRoot
-        .first(where: { $0.diatonicIndexNormilized == interval.diatonicIndexNormilized })
+      let relativeInterval = intervalsFromRoot.first(where: {
+        $0.diatonicIndexNormilized == interval.diatonicIndexNormilized
+      })
     else {
       TheoryLog.warning(
         // swiftlint:disable:next line_length
@@ -188,9 +189,9 @@ fileprivate extension Scale.Formula {
         hexatonic
         """
       )
+
       return nil
     }
-
     let semitonesDiff = interval.octaveAsRootSemitonesCount - relativeInterval.semitonesCount()
     return Scale.Function(
       diatonicIndexNormilized: relativeInterval.diatonicIndexNormilized,
@@ -212,8 +213,11 @@ fileprivate extension Interval {
 }
 
 public extension Scale {
+
   struct Function: Sendable, Hashable {
+
     public enum Number: Int, Sendable, CaseIterable {
+
       case tonic = 1
       case second
       case third
@@ -238,6 +242,7 @@ public extension Scale {
 }
 
 public extension Scale.Function {
+
   static func tonic() -> Self { .init(.tonic, .natural) }
   static func second(_ accidental: Accidental = .natural) -> Self { .init(.second, accidental) }
   static func third(_ accidental: Accidental = .natural) -> Self { .init(.third, accidental) }
@@ -263,16 +268,16 @@ fileprivate extension Scale.Function.Number {
 }
 
 extension Scale.Function: CustomStringConvertible {
-
-  public var arabicNotation: String {  accidental.symbol + String(number.rawValue) }
-  public var romanicNotation: String { accidental.symbol + number.romanicNumber }
-
   public var description: String { arabicNotation }
+  public var romanicNotation: String { accidental.symbol + number.romanicNumber }
+  public var arabicNotation: String {  accidental.symbol + String(number.rawValue) }
 }
 
 extension Scale.Degree {
+
   public var functionTitle: String {
     var result = function.romanicNotation
+
     switch triads.first {
     case .augmented:
       result += "+"
@@ -291,6 +296,7 @@ extension Scale.Degree {
     case nil:
       return ""
     }
+
     return result
   }
 }

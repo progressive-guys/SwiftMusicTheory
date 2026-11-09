@@ -1,8 +1,9 @@
 import XCTest
-import SwiftMusicTheory
 import Foundation
+import SwiftMusicTheory
 
 final class HarmonicMajorTests: XCTestCase {
+
   let scale = Scale.harmonicMajor
 
   func testFunctions() {

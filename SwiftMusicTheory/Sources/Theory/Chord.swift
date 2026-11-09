@@ -1,6 +1,7 @@
 public struct Chord: Sendable, Equatable, Hashable {
-  public let triad: Triad
+
   public let root: Note
+  public let triad: Triad
 
   /// Determines which degree is the lowest note
   /// In the first Inversion the third placed in the bottom, in 2nd Fifth and so on
@@ -14,7 +15,6 @@ public struct Chord: Sendable, Equatable, Hashable {
 }
 
 extension Chord: CustomStringConvertible {
-
   public var description: String {
     "\(root)\(triad.title)"
   }

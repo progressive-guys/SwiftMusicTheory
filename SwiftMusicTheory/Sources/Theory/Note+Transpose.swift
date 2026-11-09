@@ -1,23 +1,5 @@
 extension Note {
 
-  public func isEnharmonic(to note: Note) -> Bool {
-    note.semitonesNormalized == self.semitonesNormalized
-  }
-
-  public var semitonesNormalized: Int {
-    (diatonicInterval.semitonesCount() + Interval.octave().semitonesCount()) % Interval.octave().semitonesCount()
-  }
-
-  public func transposed(by interval: Interval, direction: VerticalDirection = .up) -> Note {
-    guard
-      let cMajorRalativeFunction = Scale.diatonic.chromaticFunction(
-        at: diatonicInterval + (direction == .up ? interval : interval.inverted)
-      )
-    else { return self }
-
-    return Note(from: cMajorRalativeFunction)
-  }
-
   private init(from cMajorFunction: Scale.Function) {
     self.name = switch cMajorFunction.number {
     case .tonic: .c
@@ -28,11 +10,29 @@ extension Note {
     case .sixth: .a
     case .seventh: .b
     }
+
     self.accidental = cMajorFunction.accidental
+  }
+
+  public var semitonesNormalized: Int {
+    (diatonicInterval.semitonesCount() + Interval.octave().semitonesCount()) % Interval.octave().semitonesCount()
   }
 
   private var diatonicInterval: Interval {
     Scale.diatonic.degrees[name.rawValue].intervalFromRoot + accidental.interval
+  }
+
+  public func isEnharmonic(to note: Note) -> Bool {
+    note.semitonesNormalized == self.semitonesNormalized
+  }
+
+  public func transposed(by interval: Interval, direction: VerticalDirection = .up) -> Note {
+    guard
+      let cMajorRalativeFunction = Scale.diatonic.chromaticFunction(
+        at: diatonicInterval + (direction == .up ? interval : interval.inverted)
+      )
+    else { return self }
+    return Note(from: cMajorRalativeFunction)
   }
 
   public static func + (note: Note, interval: Interval) -> Note {
@@ -45,6 +45,7 @@ extension Note {
 }
 
 fileprivate extension Accidental {
+
   var interval: Interval {
     switch self {
     case .flattened(let times):
@@ -61,6 +62,7 @@ fileprivate extension Accidental {
 }
 
 extension Note {
+
   public func sequence(length: Int, intervalToMove: Interval = .fifth()) -> [Note] {
     var notes = [self]
     for noteIndex in (1..<length) {

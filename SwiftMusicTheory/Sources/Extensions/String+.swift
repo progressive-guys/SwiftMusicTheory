@@ -7,6 +7,7 @@ extension String {
 }
 
 extension String {
+
   public mutating func uppercase() {
     self = uppercased()
   }

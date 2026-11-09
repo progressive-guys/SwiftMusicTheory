@@ -4,6 +4,22 @@ public enum Accidental: Sendable, Codable {
   case natural
   case sharpened(times: Int = 1)
 
+  public init(_ semitonesDifference: Int) {
+    switch semitonesDifference {
+    case 0:
+      self = .natural
+
+    case (..<0):
+      self = .flattened(times: abs(semitonesDifference))
+
+    default:
+      self = .sharpened(times: semitonesDifference)
+    }
+  }
+
+  public static var flat: Accidental { .flattened() }
+  public static var sharp: Accidental { .sharpened() }
+
   public var symbol: String {
     switch self {
     case .flattened(let times) where times == 2:
@@ -20,22 +36,6 @@ public enum Accidental: Sendable, Codable {
 
     case .sharpened(let times):
       "♯".repeating(times: times)
-    }
-  }
-
-  public static var flat: Accidental { .flattened() }
-  public static var sharp: Accidental { .sharpened() }
-
-  public init(_ semitonesDifference: Int) {
-    switch semitonesDifference {
-    case 0:
-      self = .natural
-
-    case (..<0):
-      self = .flattened(times: abs(semitonesDifference))
-
-    default:
-      self = .sharpened(times: semitonesDifference)
     }
   }
 

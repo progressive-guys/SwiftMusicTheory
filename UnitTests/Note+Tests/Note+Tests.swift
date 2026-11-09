@@ -3,6 +3,14 @@ import SwiftMusicTheory
 
 final class NoteTests: XCTestCase {
 
+  func testNotations() {
+    let c: Note = .c
+    let dFlat: Note = .d.flat()
+    XCTAssertTrue("\(c.sharp().sharp())" == "C𝄪")
+    XCTAssertTrue("\(dFlat)" == "D♭")
+    XCTAssertTrue("\(dFlat.sharp())" == "D")
+  }
+
   func testSharpened() async throws {
     XCTAssertTrue(Note.f.sharp().sharp() == .f.sharp(2))
     XCTAssertTrue(Note.f.flat().sharp() == .f)
@@ -20,7 +28,6 @@ final class NoteTests: XCTestCase {
     XCTAssertTrue(Note.e.sharp().diatonicEnharmonism(shifted: 1) == .f)
     XCTAssertTrue(Note.c.flat().diatonicEnharmonism(shifted: -1) == .b)
     XCTAssertTrue(Note.b.sharp().diatonicEnharmonism(shifted: 1) == .c)
-
     XCTAssertTrue(Note.c.flat().isEnharmonic(to: .b))
     XCTAssertTrue(Note.f.flat().isEnharmonic(to: .e))
     XCTAssertTrue(Note.e.sharp().isEnharmonic(to: .f))
@@ -51,18 +58,10 @@ final class NoteTests: XCTestCase {
       (Note.b, 11),
       (Note.c.flat(), 11)
     ]
+
     for testCase in cases {
       let semitonesCount = testCase.0.semitonesNormalized
       XCTAssertTrue(semitonesCount == testCase.1)
     }
-  }
-
-  func testNotations() {
-    let c: Note = .c
-    let dFlat: Note = .d.flat()
-
-    XCTAssertTrue("\(c.sharp().sharp())" == "C𝄪")
-    XCTAssertTrue("\(dFlat)" == "D♭")
-    XCTAssertTrue("\(dFlat.sharp())" == "D")
   }
 }

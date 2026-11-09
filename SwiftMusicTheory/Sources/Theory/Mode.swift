@@ -2,20 +2,12 @@ import os
 
 public struct Mode: Sendable {
 
+  public let root: Note
   public let scale: Scale
   public let notes: [Note]
-  public let root: Note
   public let names: [String]
-  public let shortName: String
   public let chords: [Chord]
-
-  public var parallelModes: [Mode] {
-    scale.degrees.indices.map(parallelMode)
-  }
-
-  public var relativeModes: [Mode] {
-    notes.compactMap(relativeMode)
-  }
+  public let shortName: String
 
   public init(
     root: Note,
@@ -23,14 +15,22 @@ public struct Mode: Sendable {
   ) {
     self.scale = scale
     self.root = root
-
     self.notes = scale.degrees.map { degree in root + degree.intervalFromRoot }
     self.shortName = scale.degrees.first?.shortName ?? ""
     self.names = scale.degrees.first?.modeNames ?? []
+
     self.chords = notes.enumerated().flatMap { noteIndex, note in
       let triads = scale.degrees[noteIndex].triads
       return triads.map { Chord(triad: $0, root: note) }
     }
+  }
+
+  public var relativeModes: [Mode] {
+    notes.compactMap(relativeMode)
+  }
+
+  public var parallelModes: [Mode] {
+    scale.degrees.indices.map(parallelMode)
   }
 
   public func parallelMode(at scaleDegree: Int) -> Mode {
@@ -63,12 +63,13 @@ public struct Mode: Sendable {
 }
 
 extension Mode: CustomStringConvertible {
-  public var description: String {
-    title
-  }
 
   public var title: String {
     "\(root) \(shortName)"
+  }
+
+  public var description: String {
+    title
   }
 }
 

@@ -8,28 +8,22 @@ public struct EqualTemperament: Temperament {
     case octaveSubdivisions
   }
 
+  public let relativePitch: Pitch
+  public let octaveSubdivisions: Int
+  public let distanceReduction: Double
+  public let relativeFrequency: Double
+
   public init(from decoder: Decoder) throws {
     let container = try decoder.container(keyedBy: CodingKeys.self)
     let relativeFrequency = try container.decode(Double.self, forKey: .relativeFrequency)
     let relativePitch = try container.decode(Pitch.self, forKey: .relativePitch)
     let octaveSubdivisions = try container.decode(Int.self, forKey: .octaveSubdivisions)
-
     self.init(
       relativeFrequency: relativeFrequency,
       relativePitch: relativePitch,
       octaveSubdivisions: octaveSubdivisions
     )
   }
-
-  public var chromaticScale: [Note] {
-    [.c, .d.flat(), .d, .e.flat(), .e, .f, .g.flat(), .g, .a.flat(), .a, .b.flat(), .b]
-  }
-
-  public let distanceReduction: Double
-
-  public let relativeFrequency: Double
-  public let relativePitch: Pitch
-  public let octaveSubdivisions: Int
 
   public init(
     relativeFrequency: Double = 440,
@@ -42,12 +36,19 @@ public struct EqualTemperament: Temperament {
     self.distanceReduction = pow(2, -(1.0 / Double(octaveSubdivisions)))
   }
 
+  public var chromaticScale: [Note] {
+    [.c, .d.flat(), .d, .e.flat(), .e, .f, .g.flat(), .g, .a.flat(), .a, .b.flat(), .b]
+  }
+
   public func tone(for pitch: Pitch) -> Tone {
     let octavesDistance = Double(pitch.octave.rawValue - relativePitch.octave.rawValue)
-    let notesDistance = Double(
-      pitch.note.semitonesNormalized - relativePitch.note.semitonesNormalized
-    ) / Double(octaveSubdivisions)
+
+    let notesDistance = Double(pitch.note.semitonesNormalized - relativePitch.note.semitonesNormalized) / Double(
+      octaveSubdivisions
+    )
+
     let centsDistance = Double(pitch.cents - relativePitch.cents) / Double(octaveSubdivisions * 100)
+
     let frequency = relativeFrequency * pow(2, octavesDistance + notesDistance + centsDistance)
     return Tone(pitch: pitch, frequency: frequency)
   }
