@@ -207,6 +207,7 @@ extension Interval: AdditiveArithmetic {
         self = .zero
         return
       }
+
       self = .imperfect(
         interval,
         Imperfect.Quality(semitonesCount - interval.baseSemitonesCount),

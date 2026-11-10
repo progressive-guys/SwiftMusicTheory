@@ -22,6 +22,7 @@ public extension StringInstrument {
           debugDescription: "String index must be non-negative"
         )
       }
+
       self = value
     }
 

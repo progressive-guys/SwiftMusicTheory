@@ -63,6 +63,7 @@ public extension Pitch {
       let regex = try? NSRegularExpression(pattern: pattern),
       let match = regex.firstMatch(in: string, range: NSRange(string.startIndex..., in: string))
     else { return nil }
+
     guard
       let nameRange = Range(match.range(at: 1), in: string),
       let noteName = Note.Name(String(string[nameRange]))

@@ -32,6 +32,7 @@ extension Note {
         at: diatonicInterval + (direction == .up ? interval : interval.inverted)
       )
     else { return self }
+
     return Note(from: cMajorRalativeFunction)
   }
 

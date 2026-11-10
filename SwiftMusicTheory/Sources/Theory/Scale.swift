@@ -122,6 +122,7 @@ public extension Scale {
       TheoryLog.warning("There is no \(function) in \(self.name). Functions: \(functions)")
       return nil
     }
+
     return shifted(at: functionIndex)
   }
 
@@ -146,6 +147,7 @@ public extension Scale {
           TheoryLog.warning("There is no relative degree for: \(interval) in comparative scale: \(comparative))")
           return nil
         }
+
         return degree
       }
   }
@@ -192,6 +194,7 @@ fileprivate extension Scale.Formula {
 
       return nil
     }
+
     let semitonesDiff = interval.octaveAsRootSemitonesCount - relativeInterval.semitonesCount()
     return Scale.Function(
       diatonicIndexNormilized: relativeInterval.diatonicIndexNormilized,
