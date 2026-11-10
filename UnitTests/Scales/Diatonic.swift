@@ -8,38 +8,41 @@ final class DiatonicTests: XCTestCase {
 
   func testTriads() {
     XCTAssertTrue(
-      diatonic.degrees.flatMap { $0.triads } == [
-        .major,
-        .minor,
-        .minor,
-        .major,
-        .major,
-        .minor,
-        .diminished
-      ]
+      diatonic.degrees.flatMap { $0.triads }
+        == [
+          .major,
+          .minor,
+          .minor,
+          .major,
+          .major,
+          .minor,
+          .diminished
+        ]
     )
     XCTAssertTrue(
-      diatonic.shifted(at: 7).degrees.flatMap { $0.triads } == [
-        .major,
-        .minor,
-        .minor,
-        .major,
-        .major,
-        .minor,
-        .diminished
-      ]
+      diatonic.shifted(at: 7).degrees.flatMap { $0.triads }
+        == [
+          .major,
+          .minor,
+          .minor,
+          .major,
+          .major,
+          .minor,
+          .diminished
+        ]
     )
 
     XCTAssertTrue(
-      diatonic.shifted(at: 5).degrees.flatMap { $0.triads } == [
-        .minor,
-        .diminished,
-        .major,
-        .minor,
-        .minor,
-        .major,
-        .major
-      ]
+      diatonic.shifted(at: 5).degrees.flatMap { $0.triads }
+        == [
+          .minor,
+          .diminished,
+          .major,
+          .minor,
+          .minor,
+          .major,
+          .major
+        ]
     )
   }
 
@@ -86,26 +89,28 @@ final class DiatonicTests: XCTestCase {
 
   func testFunctions() {
     XCTAssertTrue(
-      diatonic.degrees.map(\.function) == [
-        .tonic(),
-        .second(),
-        .third(),
-        .fourth(),
-        .fifth(),
-        .sixth(),
-        .seventh()
-      ]
+      diatonic.degrees.map(\.function)
+        == [
+          .tonic(),
+          .second(),
+          .third(),
+          .fourth(),
+          .fifth(),
+          .sixth(),
+          .seventh()
+        ]
     )
     XCTAssertTrue(
-      diatonic.shifted(at: 5).degrees.map(\.function) == [
-        .tonic(),
-        .second(),
-        .third(.flat),
-        .fourth(),
-        .fifth(),
-        .sixth(.flat),
-        .seventh(.flat)
-      ]
+      diatonic.shifted(at: 5).degrees.map(\.function)
+        == [
+          .tonic(),
+          .second(),
+          .third(.flat),
+          .fourth(),
+          .fifth(),
+          .sixth(.flat),
+          .seventh(.flat)
+        ]
     )
     XCTAssertTrue(
       diatonic.functions(comparedTo: .diatonic.shifted(at: 5)) ==
