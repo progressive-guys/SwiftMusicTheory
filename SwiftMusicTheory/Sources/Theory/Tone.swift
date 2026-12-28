@@ -14,6 +14,7 @@ public struct Tone: Codable, Hashable, Sendable {
 }
 
 extension Tone: Comparable {
+
   public static func < (lhs: Tone, rhs: Tone) -> Bool {
     lhs.log2Frequency < rhs.log2Frequency
   }

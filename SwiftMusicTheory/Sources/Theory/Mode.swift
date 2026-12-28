@@ -18,7 +18,6 @@ public struct Mode: Sendable {
     self.notes = scale.degrees.map { degree in root + degree.intervalFromRoot }
     self.shortName = scale.degrees.first?.shortName ?? ""
     self.names = scale.degrees.first?.modeNames ?? []
-
     self.chords = notes.enumerated().flatMap { noteIndex, note in
       let triads = scale.degrees[noteIndex].triads
       return triads.map { Chord(triad: $0, root: note) }
@@ -42,8 +41,7 @@ public struct Mode: Sendable {
   }
 
   public func relativeMode(at note: Note) -> Mode? {
-    guard
-      let noteIndex = notes.firstIndex(of: note)
+    guard let noteIndex = notes.firstIndex(of: note)
     else {
       TheoryLog.warning("There is no \(note) in \(self)")
       return nil
@@ -76,6 +74,7 @@ extension Mode: CustomStringConvertible {
 extension Mode: Equatable, Hashable { }
 
 extension Mode {
+
   public func at(root note: Note) -> Mode {
     Mode(root: note, scale: self.scale)
   }

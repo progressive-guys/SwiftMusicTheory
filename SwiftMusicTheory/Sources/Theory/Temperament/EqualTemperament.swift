@@ -3,6 +3,7 @@ import CoreFoundation
 public struct EqualTemperament: Temperament {
 
   enum CodingKeys: String, CodingKey {
+
     case relativeFrequency
     case relativePitch
     case octaveSubdivisions
@@ -42,29 +43,25 @@ public struct EqualTemperament: Temperament {
 
   public func tone(for pitch: Pitch) -> Tone {
     let octavesDistance = Double(pitch.octave.rawValue - relativePitch.octave.rawValue)
-
     let notesDistance = Double(pitch.note.semitonesNormalized - relativePitch.note.semitonesNormalized)
       / Double(octaveSubdivisions)
 
     let centsDistance = Double(pitch.cents - relativePitch.cents) / Double(octaveSubdivisions * 100)
-
     let frequency = relativeFrequency * pow(2, octavesDistance + notesDistance + centsDistance)
     return Tone(pitch: pitch, frequency: frequency)
   }
 
   public func tone(at frequency: Double) -> Tone {
     let distance = Double(octaveSubdivisions) * log2(frequency / relativeFrequency)
-
     let semitonesDistance = round(distance)
 
     let relativeSemitones = relativePitch.note.semitonesNormalized
     let octavesDistance = ((Double(relativeSemitones) + semitonesDistance) / Double(octaveSubdivisions)).rounded(.down)
     let notesDistance = relativeSemitones + Int(semitonesDistance) - Int(octavesDistance) * octaveSubdivisions
-    let centsDistance = Int(((distance - semitonesDistance) * 100).rounded()) + relativePitch.cents
 
+    let centsDistance = Int(((distance - semitonesDistance) * 100).rounded()) + relativePitch.cents
     let resultingNote = chromaticScale[notesDistance % octaveSubdivisions]
     let resultingOctave = relativePitch.octave.rawValue + Int(octavesDistance)
-
     let pitch = Pitch(resultingNote, Octave(integerLiteral: resultingOctave), cents: centsDistance)
     return Tone(pitch: pitch, frequency: frequency)
   }

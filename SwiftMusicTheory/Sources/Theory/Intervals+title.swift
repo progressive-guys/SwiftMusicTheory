@@ -151,6 +151,7 @@ fileprivate extension Int {
 }
 
 extension Interval: CustomStringConvertible {
+
   public var description: String {
     return title
   }

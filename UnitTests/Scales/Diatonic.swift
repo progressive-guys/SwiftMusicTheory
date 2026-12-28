@@ -9,47 +9,23 @@ final class DiatonicTests: XCTestCase {
   func testTriads() {
     XCTAssertTrue(
       diatonic.degrees.flatMap { $0.triads }
-        == [
-          .major,
-          .minor,
-          .minor,
-          .major,
-          .major,
-          .minor,
-          .diminished
-        ]
+        == [.major, .minor, .minor, .major, .major, .minor, .diminished]
     )
     XCTAssertTrue(
       diatonic.shifted(at: 7).degrees.flatMap { $0.triads }
-        == [
-          .major,
-          .minor,
-          .minor,
-          .major,
-          .major,
-          .minor,
-          .diminished
-        ]
+        == [.major, .minor, .minor, .major, .major, .minor, .diminished]
     )
 
     XCTAssertTrue(
       diatonic.shifted(at: 5).degrees.flatMap { $0.triads }
-        == [
-          .minor,
-          .diminished,
-          .major,
-          .minor,
-          .minor,
-          .major,
-          .major
-        ]
+        == [.minor, .diminished, .major, .minor, .minor, .major, .major]
     )
   }
 
   func testModesFormulas() {
     XCTAssertTrue(
-      diatonic.shifted(at: 3).degrees.map(\.intervalFromPrevious) ==
-        [
+      diatonic.shifted(at: 3).degrees.map(\.intervalFromPrevious)
+        == [
           .second(.major),
           .second(.major),
           .second(.major),
@@ -61,8 +37,8 @@ final class DiatonicTests: XCTestCase {
     )
 
     XCTAssertTrue(
-      diatonic.degrees.map(\.intervalFromPrevious) ==
-        [
+      diatonic.degrees.map(\.intervalFromPrevious)
+        == [
           .second(.major),
           .second(.major),
           .second(.minor),
@@ -74,8 +50,8 @@ final class DiatonicTests: XCTestCase {
     )
 
     XCTAssertTrue(
-      diatonic.shifted(at: 5).degrees.map(\.intervalFromPrevious) ==
-        [
+      diatonic.shifted(at: 5).degrees.map(\.intervalFromPrevious)
+        == [
           .second(.major),
           .second(.minor),
           .second(.major),
@@ -90,35 +66,19 @@ final class DiatonicTests: XCTestCase {
   func testFunctions() {
     XCTAssertTrue(
       diatonic.degrees.map(\.function)
-        == [
-          .tonic(),
-          .second(),
-          .third(),
-          .fourth(),
-          .fifth(),
-          .sixth(),
-          .seventh()
-        ]
+        == [.tonic(), .second(), .third(), .fourth(), .fifth(), .sixth(), .seventh()]
     )
     XCTAssertTrue(
       diatonic.shifted(at: 5).degrees.map(\.function)
-        == [
-          .tonic(),
-          .second(),
-          .third(.flat),
-          .fourth(),
-          .fifth(),
-          .sixth(.flat),
-          .seventh(.flat)
-        ]
+        == [.tonic(), .second(), .third(.flat), .fourth(), .fifth(), .sixth(.flat), .seventh(.flat)]
     )
     XCTAssertTrue(
-      diatonic.functions(comparedTo: .diatonic.shifted(at: 5)) ==
-        [.tonic(), .second(), .third(.sharp), .fourth(), .fifth(), .sixth(.sharp), .seventh(.sharp)]
+      diatonic.functions(comparedTo: .diatonic.shifted(at: 5))
+        == [.tonic(), .second(), .third(.sharp), .fourth(), .fifth(), .sixth(.sharp), .seventh(.sharp)]
     )
     XCTAssertTrue(
-      diatonic.functions(comparedTo: diatonic.shifted(at: 5)) ==
-        [.tonic(), .second(), .third(.sharp), .fourth(), .fifth(), .sixth(.sharp), .seventh(.sharp)]
+      diatonic.functions(comparedTo: diatonic.shifted(at: 5))
+        == [.tonic(), .second(), .third(.sharp), .fourth(), .fifth(), .sixth(.sharp), .seventh(.sharp)]
     )
   }
 

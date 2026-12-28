@@ -6,8 +6,7 @@ final class DiminishedTests: XCTestCase {
 
   let diminished = Scale.diminished
 
-  func testTriads() {
-  }
+  func testTriads() { }
 
   func testDegrees() {
     XCTAssertTrue(

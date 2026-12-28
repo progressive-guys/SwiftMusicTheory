@@ -4,15 +4,38 @@ public enum Interval: Sendable, Hashable {
 }
 
 public extension Interval {
-  static func unison(_ quality: Perfect.Quality = .perfect) -> Interval { .perfect(.unison, quality) }
-  static func fourth(_ quality: Perfect.Quality = .perfect) -> Interval { .perfect(.fourth, quality) }
-  static func fifth(_ quality: Perfect.Quality = .perfect) -> Interval { .perfect(.fifth, quality) }
-  static func octave(_ quality: Perfect.Quality = .perfect) -> Interval { .perfect(.octave, quality) }
 
-  static func second(_ quality: Imperfect.Quality) -> Interval { .imperfect(.second, quality) }
-  static func third(_ quality: Imperfect.Quality) -> Interval { .imperfect(.third, quality) }
-  static func sixth(_ quality: Imperfect.Quality) -> Interval { .imperfect(.sixth, quality) }
-  static func seventh(_ quality: Imperfect.Quality) -> Interval { .imperfect(.seventh, quality) }
+  static func unison(_ quality: Perfect.Quality = .perfect) -> Interval {
+    .perfect(.unison, quality)
+  }
+
+  static func fourth(_ quality: Perfect.Quality = .perfect) -> Interval {
+    .perfect(.fourth, quality)
+  }
+
+  static func fifth(_ quality: Perfect.Quality = .perfect) -> Interval {
+    .perfect(.fifth, quality)
+  }
+
+  static func octave(_ quality: Perfect.Quality = .perfect) -> Interval {
+    .perfect(.octave, quality)
+  }
+
+  static func second(_ quality: Imperfect.Quality) -> Interval {
+    .imperfect(.second, quality)
+  }
+
+  static func third(_ quality: Imperfect.Quality) -> Interval {
+    .imperfect(.third, quality)
+  }
+
+  static func sixth(_ quality: Imperfect.Quality) -> Interval {
+    .imperfect(.sixth, quality)
+  }
+
+  static func seventh(_ quality: Imperfect.Quality) -> Interval {
+    .imperfect(.seventh, quality)
+  }
 
   func octaves(_ octaves: Int) -> Interval {
     switch self {
@@ -30,7 +53,9 @@ extension Interval {
   public typealias Number = Int
 
   public enum Imperfect: Number, Sendable, Hashable, Equatable {
+
     public enum Quality: Sendable, Hashable, Equatable {
+
       case major
       case minor
       case diminished(times: Int = 1)
@@ -44,7 +69,9 @@ extension Interval {
   }
 
   public enum Perfect: Number, Sendable, Hashable, Equatable {
+
     public enum Quality: Sendable, Hashable, Equatable {
+
       case perfect
       case diminished(times: Int = 1)
       case augmented(times: Int = 1)
@@ -58,25 +85,13 @@ extension Interval {
 }
 
 extension Interval {
+
   public var inverted: Interval {
     .octave(.perfect).octaves(octaves) - self
   }
 }
 
 extension Interval {
-  public func semitonesCount(includingOctaves: Bool = false) -> Int {
-    switch self {
-    case .perfect(let perfect, let quality, let octaves):
-      perfect.baseSemitonesCount + quality.semitonesDifference + (includingOctaves
-        ? octaves * Interval.Perfect.octave.baseSemitonesCount
-        : 0)
-
-    case .imperfect(let imperfect, let quality, let octaves):
-      imperfect.baseSemitonesCount + quality.semitonesDifference + (includingOctaves
-        ? octaves * Interval.Perfect.octave.baseSemitonesCount
-        : 0)
-    }
-  }
 
   public var diatonicIndex: Int {
     switch self {
@@ -96,6 +111,20 @@ extension Interval {
     switch self {
     case .perfect(_, _, let octaves): octaves
     case .imperfect(_, _, let octaves): octaves
+    }
+  }
+
+  public func semitonesCount(includingOctaves: Bool = false) -> Int {
+    switch self {
+    case .perfect(let perfect, let quality, let octaves):
+      perfect.baseSemitonesCount + quality.semitonesDifference + (includingOctaves
+        ? octaves * Interval.Perfect.octave.baseSemitonesCount
+        : 0)
+
+    case .imperfect(let imperfect, let quality, let octaves):
+      imperfect.baseSemitonesCount + quality.semitonesDifference + (includingOctaves
+        ? octaves * Interval.Perfect.octave.baseSemitonesCount
+        : 0)
     }
   }
 }
@@ -216,6 +245,10 @@ extension Interval: AdditiveArithmetic {
     }
   }
 
+  public static var zero: Interval {
+    .unison(.perfect)
+  }
+
   public static func - (lhs: Interval, rhs: Interval) -> Interval {
     Interval(
       diatonicIndex: abs(lhs.diatonicIndex - rhs.diatonicIndex) + 1,
@@ -231,16 +264,13 @@ extension Interval: AdditiveArithmetic {
       semitones: lhs.semitonesCount(includingOctaves: true) + rhs.semitonesCount(includingOctaves: true)
     )
   }
-
-  public static var zero: Interval {
-    .unison(.perfect)
-  }
 }
 
 extension Interval: Equatable {
+
   public static func == (lhs: Interval, rhs: Interval) -> Bool {
     // We take module here because we suppose that diminished unison == augmented unison as intervals count from the bottom note
-    abs(lhs.semitonesCount(includingOctaves: true)) == abs(rhs.semitonesCount(includingOctaves: true)) &&
-      lhs.diatonicIndexNormilized == rhs.diatonicIndexNormilized
+    abs(lhs.semitonesCount(includingOctaves: true)) == abs(rhs.semitonesCount(includingOctaves: true))
+      && lhs.diatonicIndexNormilized == rhs.diatonicIndexNormilized
   }
 }

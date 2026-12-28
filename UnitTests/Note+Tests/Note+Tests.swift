@@ -6,6 +6,7 @@ final class NoteTests: XCTestCase {
   func testNotations() {
     let c: Note = .c
     let dFlat: Note = .d.flat()
+
     XCTAssertTrue("\(c.sharp().sharp())" == "C𝄪")
     XCTAssertTrue("\(dFlat)" == "D♭")
     XCTAssertTrue("\(dFlat.sharp())" == "D")
@@ -58,7 +59,6 @@ final class NoteTests: XCTestCase {
       (Note.b, 11),
       (Note.c.flat(), 11)
     ]
-
     for testCase in cases {
       let semitonesCount = testCase.0.semitonesNormalized
       XCTAssertTrue(semitonesCount == testCase.1)

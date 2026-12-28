@@ -65,7 +65,6 @@ final class StringInstrumentTests: XCTestCase {
       (stringIndex: 5, fret: 0, pitch: Note.e.octave(.great)),
       (stringIndex: 5, fret: 12, pitch: Note.e.octave(.small)),
     ]
-
     for testCase in cases {
       let stringIndex = try XCTUnwrap(StringInstrument.StringIndex(rawValue: testCase.stringIndex))
       let testingPitch = try XCTUnwrap(guitar.pitch(at: (stringIndex: stringIndex, fret: testCase.fret)))

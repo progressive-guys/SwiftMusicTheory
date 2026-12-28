@@ -4,98 +4,6 @@ import SwiftMusicTheory
 
 final class IntervalsTests: XCTestCase {
 
-  func testSimpleIntervalsShortNames() throws {
-    XCTAssertTrue(Interval.unison().shortTitle == "P1")
-    XCTAssertTrue(Interval.unison(.augmented()).shortTitle == "A1")
-
-    XCTAssertTrue(Interval.second(.major).shortTitle == "M2")
-    XCTAssertTrue(Interval.second(.minor).shortTitle == "m2")
-    XCTAssertTrue(Interval.second(.augmented()).shortTitle == "A2")
-    XCTAssertTrue(Interval.second(.diminished()).shortTitle == "d2")
-
-    XCTAssertTrue(Interval.third(.major).shortTitle == "M3")
-    XCTAssertTrue(Interval.third(.minor).shortTitle == "m3")
-    XCTAssertTrue(Interval.third(.augmented()).shortTitle == "A3")
-    XCTAssertTrue(Interval.third(.diminished()).shortTitle == "d3")
-    XCTAssertTrue(Interval.third(.augmented(times: 2)).shortTitle == "AA3")
-    XCTAssertTrue(Interval.third(.diminished(times: 2)).shortTitle == "dd3")
-
-    XCTAssertTrue(Interval.fourth().shortTitle == "P4")
-    XCTAssertTrue(Interval.fourth(.augmented()).shortTitle == "A4")
-    XCTAssertTrue(Interval.fourth(.diminished()).shortTitle == "d4")
-    XCTAssertTrue(Interval.fourth(.augmented(times: 2)).shortTitle == "AA4")
-    XCTAssertTrue(Interval.fourth(.diminished(times: 2)).shortTitle == "dd4")
-
-    XCTAssertTrue(Interval.fifth().shortTitle == "P5")
-    XCTAssertTrue(Interval.fifth(.augmented()).shortTitle == "A5")
-    XCTAssertTrue(Interval.fifth(.diminished()).shortTitle == "d5")
-    XCTAssertTrue(Interval.fifth(.augmented(times: 2)).shortTitle == "AA5")
-    XCTAssertTrue(Interval.fifth(.diminished(times: 2)).shortTitle == "dd5")
-
-    XCTAssertTrue(Interval.sixth(.major).shortTitle == "M6")
-    XCTAssertTrue(Interval.sixth(.minor).shortTitle == "m6")
-    XCTAssertTrue(Interval.sixth(.augmented()).shortTitle == "A6")
-    XCTAssertTrue(Interval.sixth(.diminished()).shortTitle == "d6")
-    XCTAssertTrue(Interval.sixth(.augmented(times: 2)).shortTitle == "AA6")
-    XCTAssertTrue(Interval.sixth(.diminished(times: 2)).shortTitle == "dd6")
-
-    XCTAssertTrue(Interval.seventh(.major).shortTitle == "M7")
-    XCTAssertTrue(Interval.seventh(.minor).shortTitle == "m7")
-    XCTAssertTrue(Interval.seventh(.augmented()).shortTitle == "A7")
-    XCTAssertTrue(Interval.seventh(.diminished()).shortTitle == "d7")
-    XCTAssertTrue(Interval.seventh(.augmented(times: 2)).shortTitle == "AA7")
-    XCTAssertTrue(Interval.seventh(.diminished(times: 2)).shortTitle == "dd7")
-
-    XCTAssertTrue(Interval.octave().shortTitle == "P8")
-    XCTAssertTrue(Interval.octave(.diminished()).shortTitle == "d8")
-  }
-
-  func testCompoundIntervalsShortNames() throws {
-    XCTAssertTrue(Interval.unison().octaves(1).shortTitle == "P8")
-
-    XCTAssertTrue(Interval.second(.major).octaves(1).shortTitle == "M9")
-    XCTAssertTrue(Interval.second(.minor).octaves(1).shortTitle == "m9")
-    XCTAssertTrue(Interval.second(.augmented()).octaves(1).shortTitle == "A9")
-    XCTAssertTrue(Interval.second(.diminished()).octaves(1).shortTitle == "d9")
-
-    XCTAssertTrue(Interval.third(.major).octaves(1).shortTitle == "M10")
-    XCTAssertTrue(Interval.third(.minor).octaves(1).shortTitle == "m10")
-    XCTAssertTrue(Interval.third(.augmented()).octaves(1).shortTitle == "A10")
-    XCTAssertTrue(Interval.third(.diminished()).octaves(1).shortTitle == "d10")
-    XCTAssertTrue(Interval.third(.augmented(times: 2)).octaves(1).shortTitle == "AA10")
-    XCTAssertTrue(Interval.third(.diminished(times: 2)).octaves(1).shortTitle == "dd10")
-
-    XCTAssertTrue(Interval.fourth().octaves(1).shortTitle == "P11")
-    XCTAssertTrue(Interval.fourth(.augmented()).octaves(1).shortTitle == "A11")
-    XCTAssertTrue(Interval.fourth(.diminished()).octaves(1).shortTitle == "d11")
-    XCTAssertTrue(Interval.fourth(.augmented(times: 2)).octaves(1).shortTitle == "AA11")
-    XCTAssertTrue(Interval.fourth(.diminished(times: 2)).octaves(1).shortTitle == "dd11")
-
-    XCTAssertTrue(Interval.fifth().octaves(1).shortTitle == "P12")
-    XCTAssertTrue(Interval.fifth(.augmented()).octaves(1).shortTitle == "A12")
-    XCTAssertTrue(Interval.fifth(.diminished()).octaves(1).shortTitle == "d12")
-    XCTAssertTrue(Interval.fifth(.augmented(times: 2)).octaves(1).shortTitle == "AA12")
-    XCTAssertTrue(Interval.fifth(.diminished(times: 2)).octaves(1).shortTitle == "dd12")
-
-    XCTAssertTrue(Interval.sixth(.major).octaves(1).shortTitle == "M13")
-    XCTAssertTrue(Interval.sixth(.minor).octaves(1).shortTitle == "m13")
-    XCTAssertTrue(Interval.sixth(.augmented()).octaves(1).shortTitle == "A13")
-    XCTAssertTrue(Interval.sixth(.diminished()).octaves(1).shortTitle == "d13")
-    XCTAssertTrue(Interval.sixth(.augmented(times: 2)).octaves(1).shortTitle == "AA13")
-    XCTAssertTrue(Interval.sixth(.diminished(times: 2)).octaves(1).shortTitle == "dd13")
-
-    XCTAssertTrue(Interval.seventh(.major).octaves(1).shortTitle == "M14")
-    XCTAssertTrue(Interval.seventh(.minor).octaves(1).shortTitle == "m14")
-    XCTAssertTrue(Interval.seventh(.augmented()).octaves(1).shortTitle == "A14")
-    XCTAssertTrue(Interval.seventh(.diminished()).octaves(1).shortTitle == "d14")
-    XCTAssertTrue(Interval.seventh(.augmented(times: 2)).octaves(1).shortTitle == "AA14")
-    XCTAssertTrue(Interval.seventh(.diminished(times: 2)).octaves(1).shortTitle == "dd14")
-
-    XCTAssertTrue(Interval.octave().octaves(1).shortTitle == "P15")
-    XCTAssertTrue(Interval.octave(.diminished()).octaves(1).shortTitle == "d15")
-    XCTAssertTrue(Interval.unison(.augmented(times: 1)).octaves(2).shortTitle == "A15")
-  }
-
   func testSecondsSum() {
     XCTAssertTrue(
       .second(.minor) + .second(.minor) == .third(.diminished())
@@ -140,6 +48,7 @@ final class IntervalsTests: XCTestCase {
 
   func testIntervalsInit() {
     print(Interval(diatonicIndex: 2, semitones: 2)) // Prints "major second"
+
     XCTAssertTrue(Interval(diatonicIndex: 2, semitones: 1) == .second(.minor))
     XCTAssertTrue(Interval(diatonicIndex: 2, semitones: 2) == .second(.major))
     XCTAssertTrue(Interval(diatonicIndex: 17, semitones: 28) == .third(.major).octaves(2))
@@ -189,7 +98,6 @@ final class IntervalsTests: XCTestCase {
   func testEquasions() {
     XCTAssertTrue(Interval.second(.major) != .third(.diminished()))
     XCTAssertTrue(Interval.fourth(.augmented()) != .fifth(.diminished()))
-
     XCTAssertTrue(
       Interval.unison(.augmented()) == Interval.unison(.diminished())
     )
@@ -286,5 +194,83 @@ final class IntervalsTests: XCTestCase {
     XCTAssertTrue(
       .fifth() + .fifth() == .second(.major).octaves(1)
     )
+  }
+
+  func testSimpleIntervalsShortNames() throws {
+    XCTAssertTrue(Interval.unison().shortTitle == "P1")
+    XCTAssertTrue(Interval.unison(.augmented()).shortTitle == "A1")
+    XCTAssertTrue(Interval.second(.major).shortTitle == "M2")
+    XCTAssertTrue(Interval.second(.minor).shortTitle == "m2")
+    XCTAssertTrue(Interval.second(.augmented()).shortTitle == "A2")
+    XCTAssertTrue(Interval.second(.diminished()).shortTitle == "d2")
+    XCTAssertTrue(Interval.third(.major).shortTitle == "M3")
+    XCTAssertTrue(Interval.third(.minor).shortTitle == "m3")
+    XCTAssertTrue(Interval.third(.augmented()).shortTitle == "A3")
+    XCTAssertTrue(Interval.third(.diminished()).shortTitle == "d3")
+    XCTAssertTrue(Interval.third(.augmented(times: 2)).shortTitle == "AA3")
+    XCTAssertTrue(Interval.third(.diminished(times: 2)).shortTitle == "dd3")
+    XCTAssertTrue(Interval.fourth().shortTitle == "P4")
+    XCTAssertTrue(Interval.fourth(.augmented()).shortTitle == "A4")
+    XCTAssertTrue(Interval.fourth(.diminished()).shortTitle == "d4")
+    XCTAssertTrue(Interval.fourth(.augmented(times: 2)).shortTitle == "AA4")
+    XCTAssertTrue(Interval.fourth(.diminished(times: 2)).shortTitle == "dd4")
+    XCTAssertTrue(Interval.fifth().shortTitle == "P5")
+    XCTAssertTrue(Interval.fifth(.augmented()).shortTitle == "A5")
+    XCTAssertTrue(Interval.fifth(.diminished()).shortTitle == "d5")
+    XCTAssertTrue(Interval.fifth(.augmented(times: 2)).shortTitle == "AA5")
+    XCTAssertTrue(Interval.fifth(.diminished(times: 2)).shortTitle == "dd5")
+    XCTAssertTrue(Interval.sixth(.major).shortTitle == "M6")
+    XCTAssertTrue(Interval.sixth(.minor).shortTitle == "m6")
+    XCTAssertTrue(Interval.sixth(.augmented()).shortTitle == "A6")
+    XCTAssertTrue(Interval.sixth(.diminished()).shortTitle == "d6")
+    XCTAssertTrue(Interval.sixth(.augmented(times: 2)).shortTitle == "AA6")
+    XCTAssertTrue(Interval.sixth(.diminished(times: 2)).shortTitle == "dd6")
+    XCTAssertTrue(Interval.seventh(.major).shortTitle == "M7")
+    XCTAssertTrue(Interval.seventh(.minor).shortTitle == "m7")
+    XCTAssertTrue(Interval.seventh(.augmented()).shortTitle == "A7")
+    XCTAssertTrue(Interval.seventh(.diminished()).shortTitle == "d7")
+    XCTAssertTrue(Interval.seventh(.augmented(times: 2)).shortTitle == "AA7")
+    XCTAssertTrue(Interval.seventh(.diminished(times: 2)).shortTitle == "dd7")
+    XCTAssertTrue(Interval.octave().shortTitle == "P8")
+    XCTAssertTrue(Interval.octave(.diminished()).shortTitle == "d8")
+  }
+
+  func testCompoundIntervalsShortNames() throws {
+    XCTAssertTrue(Interval.unison().octaves(1).shortTitle == "P8")
+    XCTAssertTrue(Interval.second(.major).octaves(1).shortTitle == "M9")
+    XCTAssertTrue(Interval.second(.minor).octaves(1).shortTitle == "m9")
+    XCTAssertTrue(Interval.second(.augmented()).octaves(1).shortTitle == "A9")
+    XCTAssertTrue(Interval.second(.diminished()).octaves(1).shortTitle == "d9")
+    XCTAssertTrue(Interval.third(.major).octaves(1).shortTitle == "M10")
+    XCTAssertTrue(Interval.third(.minor).octaves(1).shortTitle == "m10")
+    XCTAssertTrue(Interval.third(.augmented()).octaves(1).shortTitle == "A10")
+    XCTAssertTrue(Interval.third(.diminished()).octaves(1).shortTitle == "d10")
+    XCTAssertTrue(Interval.third(.augmented(times: 2)).octaves(1).shortTitle == "AA10")
+    XCTAssertTrue(Interval.third(.diminished(times: 2)).octaves(1).shortTitle == "dd10")
+    XCTAssertTrue(Interval.fourth().octaves(1).shortTitle == "P11")
+    XCTAssertTrue(Interval.fourth(.augmented()).octaves(1).shortTitle == "A11")
+    XCTAssertTrue(Interval.fourth(.diminished()).octaves(1).shortTitle == "d11")
+    XCTAssertTrue(Interval.fourth(.augmented(times: 2)).octaves(1).shortTitle == "AA11")
+    XCTAssertTrue(Interval.fourth(.diminished(times: 2)).octaves(1).shortTitle == "dd11")
+    XCTAssertTrue(Interval.fifth().octaves(1).shortTitle == "P12")
+    XCTAssertTrue(Interval.fifth(.augmented()).octaves(1).shortTitle == "A12")
+    XCTAssertTrue(Interval.fifth(.diminished()).octaves(1).shortTitle == "d12")
+    XCTAssertTrue(Interval.fifth(.augmented(times: 2)).octaves(1).shortTitle == "AA12")
+    XCTAssertTrue(Interval.fifth(.diminished(times: 2)).octaves(1).shortTitle == "dd12")
+    XCTAssertTrue(Interval.sixth(.major).octaves(1).shortTitle == "M13")
+    XCTAssertTrue(Interval.sixth(.minor).octaves(1).shortTitle == "m13")
+    XCTAssertTrue(Interval.sixth(.augmented()).octaves(1).shortTitle == "A13")
+    XCTAssertTrue(Interval.sixth(.diminished()).octaves(1).shortTitle == "d13")
+    XCTAssertTrue(Interval.sixth(.augmented(times: 2)).octaves(1).shortTitle == "AA13")
+    XCTAssertTrue(Interval.sixth(.diminished(times: 2)).octaves(1).shortTitle == "dd13")
+    XCTAssertTrue(Interval.seventh(.major).octaves(1).shortTitle == "M14")
+    XCTAssertTrue(Interval.seventh(.minor).octaves(1).shortTitle == "m14")
+    XCTAssertTrue(Interval.seventh(.augmented()).octaves(1).shortTitle == "A14")
+    XCTAssertTrue(Interval.seventh(.diminished()).octaves(1).shortTitle == "d14")
+    XCTAssertTrue(Interval.seventh(.augmented(times: 2)).octaves(1).shortTitle == "AA14")
+    XCTAssertTrue(Interval.seventh(.diminished(times: 2)).octaves(1).shortTitle == "dd14")
+    XCTAssertTrue(Interval.octave().octaves(1).shortTitle == "P15")
+    XCTAssertTrue(Interval.octave(.diminished()).octaves(1).shortTitle == "d15")
+    XCTAssertTrue(Interval.unison(.augmented(times: 1)).octaves(2).shortTitle == "A15")
   }
 }

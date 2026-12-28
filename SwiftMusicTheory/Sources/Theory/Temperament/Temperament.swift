@@ -13,11 +13,7 @@ extension Temperament {
 
   public func tones(fromPitch: Pitch, toPitch: Pitch) -> [Tone] {
     (fromPitch.octave...toPitch.octave)
-      .flatMap { octave -> [Pitch] in
-        chromaticScale.map { note in
-          Pitch(note, octave)
-        }
-      }
+      .flatMap { octave -> [Pitch] in chromaticScale.map { note in Pitch(note, octave) } }
       .filter { $0 >= fromPitch && $0 <= toPitch }
       .map(tone)
   }
@@ -28,7 +24,6 @@ extension Temperament {
     let resultNoteIndex = noteIndex + shiftedBySubdivisions
     let note = chromaticScale[(resultNoteIndex + octaveSubdivisions) % octaveSubdivisions]
     let octave = pitch.octave.rawValue + Int(floor(Double(resultNoteIndex) / Double(octaveSubdivisions)))
-
     return Pitch(note, Octave(integerLiteral: octave))
   }
 }

@@ -22,10 +22,12 @@ final class ArrayExtensionsTests: XCTestCase {
   func testArrayShift() throws {
     var array = [0, 1, 2, 3, 4]
     var result = array.shift(by: 1, in: .right)
+
     XCTAssertTrue(array == [4, 0, 1, 2, 3])
     XCTAssertTrue(result == [4])
 
     result = array.shift(by: 2, in: .left)
+
     XCTAssertTrue(array == [1, 2, 3, 4, 0])
     XCTAssertTrue(result == [4, 0])
   }

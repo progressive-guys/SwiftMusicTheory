@@ -22,9 +22,11 @@ public extension Scale {
 
     public init(_ steps: [Step]) {
       let intervals = steps.map(\.interval)
+
       if !intervals.isOctaveWide {
         TheoryLog.warning("Scale must be an octave wide: \(intervals)")
       }
+
       self.intervalsFromRoot = intervals
         .dropLast()
         .enumerated()
@@ -32,7 +34,6 @@ public extension Scale {
           let nextDegree = formulaFromRoot[interval.offset] + interval.element
           formulaFromRoot.append(nextDegree)
         }
-
       self.steps = steps
     }
   }
@@ -74,6 +75,7 @@ public struct Scale: Sendable {
   public let name: String
   public let type: `Type`
   public let degrees: [Degree]
+
   fileprivate let formula: Formula
 
   public init(name: String, formula: Formula) {
@@ -81,11 +83,14 @@ public struct Scale: Sendable {
     self.formula = formula
 
     let intervals = formula.steps.map(\.interval)
+
     let degrees = formula.steps
       .enumerated()
       .compactMap { index, step -> Degree? in
         let intervalFromRoot = formula.intervalsFromRoot[index]
+
         guard let function = Formula.diatonic.chromaticFunction(at: intervalFromRoot) else { return nil }
+
         return Degree(
           function: function,
           shortName: step.shortName,
@@ -95,11 +100,14 @@ public struct Scale: Sendable {
           triads: intervals.triads(at: index)
         )
       }
+
     self.degrees = degrees
     self.type = `Type`(rawValue: degrees.count) ?? .unknown
   }
 
-  public var functions: [Function] { degrees.map(\.function) }
+  public var functions: [Function] {
+    degrees.map(\.function)
+  }
 }
 
 public extension Scale {
@@ -154,6 +162,7 @@ public extension Scale {
 }
 
 extension Scale: Equatable, Hashable {
+
   public static func == (lhs: Scale, rhs: Scale) -> Bool {
     lhs.formula.steps == rhs.formula.steps
   }
@@ -170,19 +179,17 @@ fileprivate extension Array where Element == Interval {
       self[cycled: degree].semitonesCount() + self[cycled: degree + 1].semitonesCount(),
       self[cycled: degree + 2].semitonesCount() + self[cycled: degree + 3].semitonesCount()
     )
-    return Triad.allCases.filter {
-      $0.formula == intervals
-    }
+
+    return Triad.allCases.filter { $0.formula == intervals }
   }
 }
 
 fileprivate extension Scale.Formula {
 
   func chromaticFunction(at interval: Interval) -> Scale.Function? {
-    guard
-      let relativeInterval = intervalsFromRoot.first(where: {
-        $0.diatonicIndexNormilized == interval.diatonicIndexNormilized
-      })
+    guard let relativeInterval = intervalsFromRoot.first(where: {
+      $0.diatonicIndexNormilized == interval.diatonicIndexNormilized
+    })
     else {
       TheoryLog.warning(
         // swiftlint:disable:next line_length
@@ -196,6 +203,7 @@ fileprivate extension Scale.Formula {
     }
 
     let semitonesDiff = interval.octaveAsRootSemitonesCount - relativeInterval.semitonesCount()
+
     return Scale.Function(
       diatonicIndexNormilized: relativeInterval.diatonicIndexNormilized,
       accidental: Accidental(semitonesDiff)
@@ -246,13 +254,33 @@ public extension Scale {
 
 public extension Scale.Function {
 
-  static func tonic() -> Self { .init(.tonic, .natural) }
-  static func second(_ accidental: Accidental = .natural) -> Self { .init(.second, accidental) }
-  static func third(_ accidental: Accidental = .natural) -> Self { .init(.third, accidental) }
-  static func fourth(_ accidental: Accidental = .natural) -> Self { .init(.fourth, accidental) }
-  static func fifth(_ accidental: Accidental = .natural) -> Self { .init(.fifth, accidental) }
-  static func sixth(_ accidental: Accidental = .natural) -> Self { .init(.sixth, accidental) }
-  static func seventh(_ accidental: Accidental = .natural) -> Self { .init(.seventh, accidental) }
+  static func tonic() -> Self {
+    .init(.tonic, .natural)
+  }
+
+  static func second(_ accidental: Accidental = .natural) -> Self {
+    .init(.second, accidental)
+  }
+
+  static func third(_ accidental: Accidental = .natural) -> Self {
+    .init(.third, accidental)
+  }
+
+  static func fourth(_ accidental: Accidental = .natural) -> Self {
+    .init(.fourth, accidental)
+  }
+
+  static func fifth(_ accidental: Accidental = .natural) -> Self {
+    .init(.fifth, accidental)
+  }
+
+  static func sixth(_ accidental: Accidental = .natural) -> Self {
+    .init(.sixth, accidental)
+  }
+
+  static func seventh(_ accidental: Accidental = .natural) -> Self {
+    .init(.seventh, accidental)
+  }
 }
 
 fileprivate extension Scale.Function.Number {
@@ -271,9 +299,18 @@ fileprivate extension Scale.Function.Number {
 }
 
 extension Scale.Function: CustomStringConvertible {
-  public var description: String { arabicNotation }
-  public var romanicNotation: String { accidental.symbol + number.romanicNumber }
-  public var arabicNotation: String {  accidental.symbol + String(number.rawValue) }
+
+  public var description: String {
+    arabicNotation
+  }
+
+  public var romanicNotation: String {
+    accidental.symbol + number.romanicNumber
+  }
+
+  public var arabicNotation: String {
+    accidental.symbol + String(number.rawValue)
+  }
 }
 
 extension Scale.Degree {

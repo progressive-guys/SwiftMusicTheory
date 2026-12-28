@@ -17,8 +17,13 @@ public enum Accidental: Sendable, Codable {
     }
   }
 
-  public static var flat: Accidental { .flattened() }
-  public static var sharp: Accidental { .sharpened() }
+  public static var flat: Accidental {
+    .flattened()
+  }
+
+  public static var sharp: Accidental {
+    .sharpened()
+  }
 
   public var symbol: String {
     switch self {
@@ -56,5 +61,8 @@ public enum Accidental: Sendable, Codable {
 extension Accidental: Equatable, Comparable, Hashable { }
 
 extension Accidental: CustomStringConvertible {
-  public var description: String { symbol }
+
+  public var description: String {
+    symbol
+  }
 }

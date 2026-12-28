@@ -44,6 +44,7 @@ public extension Array {
 }
 
 public extension Array {
+
   subscript (cycled index: Index) -> Element {
     self[index % count]
   }
@@ -106,6 +107,7 @@ public extension Array {
 
     var result: [[Element]] = []
     var currentBatch: [Element] = []
+
     for element in self {
       currentBatch.append(element)
 
@@ -114,6 +116,7 @@ public extension Array {
         currentBatch = []
       }
     }
+
     if !currentBatch.isEmpty {
       result.append(currentBatch)
     }
@@ -138,6 +141,7 @@ public extension Array {
 
     while low < high {
       let mid = low + (high - low) / 2
+
       if predicate(self[mid]) {
         high = mid
       } else {

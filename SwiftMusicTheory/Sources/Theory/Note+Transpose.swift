@@ -10,7 +10,6 @@ extension Note {
     case .sixth: .a
     case .seventh: .b
     }
-
     self.accidental = cMajorFunction.accidental
   }
 
@@ -27,10 +26,9 @@ extension Note {
   }
 
   public func transposed(by interval: Interval, direction: VerticalDirection = .up) -> Note {
-    guard
-      let cMajorRalativeFunction = Scale.diatonic.chromaticFunction(
-        at: diatonicInterval + (direction == .up ? interval : interval.inverted)
-      )
+    guard let cMajorRalativeFunction = Scale.diatonic.chromaticFunction(
+      at: diatonicInterval + (direction == .up ? interval : interval.inverted)
+    )
     else { return self }
 
     return Note(from: cMajorRalativeFunction)

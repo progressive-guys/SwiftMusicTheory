@@ -34,12 +34,14 @@ extension Octave: Strideable {
   }
 }
 extension Octave: Comparable {
+
   public static func < (lhs: Octave, rhs: Octave) -> Bool {
     lhs.rawValue < rhs.rawValue
   }
 }
 
 extension Octave: ExpressibleByIntegerLiteral {
+
   public init(integerLiteral value: Int) {
     self = Octave(rawValue: value) ?? .subcontra
   }

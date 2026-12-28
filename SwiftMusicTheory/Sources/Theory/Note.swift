@@ -50,6 +50,7 @@ public extension Note {
     guard shifted != 0 else { return self }
 
     var result = self
+
     for _ in 0..<abs(shifted) {
       if shifted > 0 {
         result = result + .second(.diminished())
@@ -57,6 +58,7 @@ public extension Note {
         result = result - .second(.diminished())
       }
     }
+
     return result
   }
 
